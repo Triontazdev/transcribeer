@@ -9,9 +9,36 @@ Zet audio om naar tekst met Whisper — volledig lokaal, geen cloud, geen API-ke
 
 Vereist: Python 3.9+ en [ffmpeg](https://ffmpeg.org) (of laat `imageio-ffmpeg` meekomen via pip).
 
+### macOS / Linux (aanbevolen)
+
+```bash
+git clone https://github.com/Triontazdev/transcribeer
+cd transcribeer
+./install.sh
+```
+
+Het script maakt een virtuele omgeving (`.venv`), installeert alle pakketten en checkt of ffmpeg aanwezig is. Daarna:
+
+```bash
+source .venv/bin/activate
+python transcribe.py opname.m4a
+```
+
+### Handmatig
+
 ```bash
 pip install -r requirements.txt
 ```
+
+Op macOS installeer je ffmpeg zo (eenmalig):
+
+```bash
+brew install ffmpeg        # Homebrew: https://brew.sh
+```
+
+Zonder systeem-ffmpeg werkt ook imageio-ffmpeg (wordt automatisch gebruikt), maar bij voorkeur gewoon via brew.
+
+Op een Mac met Apple Silicon (M1/M2/M3/M4) draait de tool prima op CPU; het `small`-model haalt daar ruim realtime-snelheid.
 
 ## Gebruik
 
