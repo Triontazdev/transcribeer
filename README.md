@@ -40,7 +40,23 @@ Zonder systeem-ffmpeg werkt ook imageio-ffmpeg (wordt automatisch gebruikt), maa
 
 Op een Mac met Apple Silicon (M1/M2/M3/M4) draait de tool prima op CPU; het `small`-model haalt daar ruim realtime-snelheid.
 
-## Gebruik
+## Webinterface (aanbevolen)
+
+Geen zin in Terminal? Start de webinterface:
+
+```bash
+python webgui.py
+```
+
+Of op macOS: **dubbelklik op `start-gui.command`** in Finder. Je browser opent automatisch `http://127.0.0.1:8555` waar je:
+
+- je audiobestand versleept of kiest
+- model, taal en uitvoerformaten kiest
+- de transcriptie leest en als `.txt`, `.srt`, `.vtt` of `.json` downloadt
+
+De server luistert alleen op je eigen computer (127.0.0.1) — je audio verlaat je machine niet.
+
+## Gebruik via de terminal
 
 ```bash
 # Eén bestand → tekst (standaardmodel: small)
@@ -93,3 +109,15 @@ Het model wordt bij het eerste gebruik één keer gedownload en daarna lokaal he
 ## Hoe het werkt
 
 De tool gebruikt [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (CTranslate2-herimplementatie van OpenAI Whisper) en decodeert alle audioformaten via ffmpeg/PyAV. Alles blijft op je eigen machine.
+
+## Voor anderen beschikbaar stellen
+
+Deze repository is alles wat iemand nodig heeft. Deel de repo-link; de ontvanger doet:
+
+```bash
+git clone https://github.com/Triontazdev/transcribeer
+cd transcribeer
+./install.sh
+```
+
+en start daarna de webinterface (`python webgui.py`, of op macOS dubbelklik op `start-gui.command`).
