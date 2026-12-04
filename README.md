@@ -40,6 +40,20 @@ Zonder systeem-ffmpeg werkt ook imageio-ffmpeg (wordt automatisch gebruikt), maa
 
 Op een Mac met Apple Silicon (M1/M2/M3/M4) draait de tool prima op CPU; het `small`-model haalt daar ruim realtime-snelheid.
 
+### Windows
+
+Dubbelklik op **`install.bat`** in de uitgepakte map. Daarna start je de interface door te dubbelklikken op **`start-gui.bat`** (bij de eerste keer: rechtermuisklik → Openen als Windows om bevestiging vraagt).
+
+Handmatig gaat zo (in de Opdrachtprompt, in de map van de tool):
+
+```bat
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python webgui.py
+```
+
+Installeer ffmpeg eenmalig via `winget install ffmpeg`.
+
 ## Webinterface (aanbevolen)
 
 Geen zin in Terminal? Start de webinterface:
@@ -120,4 +134,4 @@ cd transcribeer
 ./install.sh
 ```
 
-en start daarna de webinterface (`python webgui.py`, of op macOS dubbelklik op `start-gui.command`).
+en start daarna de webinterface: op macOS dubbelklik op `start-gui.command`, op Windows dubbelklik eerst op `install.bat` en daarna op `start-gui.bat`, of overal via de terminal `python webgui.py`.
